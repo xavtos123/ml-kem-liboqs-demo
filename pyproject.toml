@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlkem-demo"
+dynamic = ["version"]
+description = "Educational demonstration of ML-KEM (FIPS 203) key encapsulation using liboqs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Xavier Frederick" }]
+keywords = ["ml-kem", "fips-203", "post-quantum", "liboqs", "key-encapsulation"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security :: Cryptography",
+]
+dependencies = [
+  "liboqs-python==0.16.0.2",
+  "cryptography==50.0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2"]
+
+[project.scripts]
+mlkem-demo = "mlkem_demo.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/xavtos123/ml-kem-liboqs-demo"
+Repository = "https://github.com/xavtos123/ml-kem-liboqs-demo"
+
+[tool.setuptools.dynamic]
+version = { attr = "mlkem_demo.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["mlkem_demo*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
